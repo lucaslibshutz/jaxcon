@@ -1,0 +1,9 @@
+## Current aspects of algorithm that have not been implemented / workarounds:
+
+- Angular momentum corrective term ${I} _{\tilde{H}(\omega)}$ is currently WIP, and has only been impelemented in [`iCub_yoga.py`](../examples/iCub_yoga.py). It is key to the paper that is cited in this repository, but has not been implemented in a stable simulation as of yet
+    - The current implementation uses a "trick" to compute $I_ {\tilde{H}}$, using the formulation of [`sensorless-torque-control`](https://github.com/ami-iit/element_sensorless-torque-control/blob/fbb6d3a4d5be750174a8bbfc016df04648c1841b/applications/momentum-based-torque-control/src/Controller.cpp#L1175-L1280).
+- Currently, the $\dot{J}\nu$ term in $\tau_m$ has also not been implemented, and is planned to be soon (it is a quick API fix, adding two arguments and then putting them in the formula)
+- The $M$ inertia matrix is not currently *constrained* to be block diagonal, which may be causing issues with the system torques.
+    - With repsect to this, Gabriele seems to have put a corrective term on the postural torques as $M _{bs}^\top M_b^{-1}$, multiplying either the base jacobian $J_b$, or the base component of the bias vector $h$. This is definitely something that should be explored in more detail.
+- The current configuration in `iCub_configuration.py` has gains mapped to the correct indices, but the desired joint positions need to be mapped to the correct `JAXSim` joint order. 
+- Finally, a lot of the issues/remaining things presented above depend heaviliy on the **input gains to the system** - a primary future objective should be to implement an automatic, online gain tuner to both the postural and momentum related controller gains, as done in Gabriele Nava's PHD thesis, chapter 8.

@@ -1,0 +1,11 @@
+name: jaxcon
+channels:
+  - conda-forge
+dependencies:
+  - python >= 3.12.0
+  - colorama
+  - jax >= 0.4.34 # from jaxsim dependencies
+  - jaxsim
+  - ergocub-software
+  - robot_descriptions
+  - jaxopt

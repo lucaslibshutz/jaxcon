@@ -1,0 +1,57 @@
+[project]
+name = "jaxcon"
+version = "0.1.0"
+requires-python = ">= 3.11"
+description = "Momentum and postural control modules for robotics"
+authors = [
+    { name="Lucas Libshutz", email="lucas.libshutz@iit.it" }
+]
+readme = "README.md"
+license = { text = "MIT" }
+dependencies = [
+  "jaxsim",
+  # "ergocub-software",
+  "jax",
+  "jaxopt",
+  "robot_descriptions",
+  "colorama",
+]
+
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+package-dir = { "" = "src" }
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pixi.project]
+channels = ["conda-forge"]
+platforms = ["linux-64","osx-arm64","osx-64"]
+
+[tool.pixi.environments]
+default = {features = ["cpu"]}
+gpu = {features = ["gpu"]}
+
+[tool.pixi.dependencies]
+jaxsim = "*"
+ergocub-software = "*"
+jax = "*"
+jaxopt = "*"
+robot_descriptions = "*"
+colorama = "*"
+
+[tool.pixi.pypi-dependencies]
+jaxcon = { path = "./", editable = true}
+
+[tool.pixi.feature.gpu]
+platforms = ["linux-64"]
+system-requirements = { cuda = "12"}
+
+[tool.pixi.feature.gpu.dependencies]
+cuda-version = "12.*"
+jaxlib = {version = "*", build = "*cuda*"}
+
+[tool.pixi.feature.cpu.dependencies]
